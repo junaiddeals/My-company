@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechCadmy — Digital Growth Strategist</title>
+<meta name="description" content="TechCadmy — Pakistan's #1 digital growth agency. E-commerce, Meta Ads, Snapchat Ads, Brand Identity, Website Design. Pakistan to Global.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --w:#FFFFFF;--w2:#F8F7F4;--w3:#F0EDE8;
+  --blk:#0D0D0D;--blk2:#1A1A1A;
+  --txt:#0D0D0D;--txt2:#5A5652;--txt3:#8A8480;
+  --acc:#1A1A1A;--acc2:#FF4D1C;
+  --bdr:#E5E2DC;--bdr2:#D0CCC6;
+  --fd:'Fraunces',serif;--fb:'Manrope',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--w);color:var(--txt);font-family:var(--fb);overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(--acc);}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--acc);z-index:9999;width:0;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:990;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--bdr);
+  height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-mark{width:36px;height:36px;background:var(--blk);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-size:14px;font-weight:700;color:#fff;letter-spacing:-0.5px;}
+.logo-text{font-family:var(--fd);font-size:18px;font-weight:600;color:var(--txt);letter-spacing:-.5px;}
+.logo-text span{color:var(--acc2);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--txt2);text-decoration:none;
+  transition:color .2s;letter-spacing:.01em;}
+.nav-links a:hover{color:var(--txt);}
+.nav-cta{background:var(--blk);color:#fff;font-size:12px;font-weight:600;
+  padding:11px 24px;border-radius:100px;text-decoration:none;
+  transition:all .2s;letter-spacing:.02em;}
+.nav-cta:hover{background:var(--acc2);transform:translateY(-1px);}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;}
+.hbg span{width:22px;height:1.5px;background:var(--txt);transition:all .3s;}
+
+/* MOBILE NAV */
+.mnav{position:fixed;inset:0;background:var(--w);z-index:989;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:24px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.mnav.open{opacity:1;pointer-events:all;}
+.mnav a{font-family:var(--fd);font-size:28px;font-weight:600;color:var(--txt);
+  text-decoration:none;transition:color .2s;}
+.mnav a:hover{color:var(--acc2);}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+  padding:120px 60px 80px;gap:80px;align-items:center;background:var(--w);}
+.hero-left{}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;
+  background:var(--w3);border:1px solid var(--bdr);border-radius:100px;
+  padding:6px 14px 6px 8px;margin-bottom:32px;}
+.hero-tag-dot{width:8px;height:8px;border-radius:50%;background:var(--acc2);}
+.hero-tag-text{font-size:12px;font-weight:600;color:var(--txt2);letter-spacing:.04em;}
+.hero h1{font-family:var(--fd);font-size:clamp(44px,5.5vw,68px);
+  font-weight:400;line-height:1.05;letter-spacing:-2px;margin-bottom:28px;}
+.hero h1 em{font-style:italic;color:var(--txt2);}
+.hero h1 .acc-word{color:var(--acc2);}
+.hero-desc{font-size:16px;color:var(--txt2);line-height:1.8;max-width:420px;margin-bottom:40px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:56px;}
+.btn-dark{background:var(--blk);color:#fff;font-size:13px;font-weight:600;
+  padding:14px 28px;border-radius:100px;text-decoration:none;transition:all .2s;border:none;cursor:pointer;}
+.btn-dark:hover{background:var(--acc2);transform:translateY(-1px);}
+.btn-light{background:transparent;color:var(--txt);font-size:13px;font-weight:500;
+  padding:14px 28px;border-radius:100px;text-decoration:none;
+  border:1px solid var(--bdr2);transition:all .2s;}
+.btn-light:hover{border-color:var(--txt);color:var(--txt);}
+.hero-stats{display:flex;gap:40px;}
+.hstat{}
+.hstat-n{font-family:var(--fd);font-size:36px;font-weight:600;color:var(--txt);
+  line-height:1;margin-bottom:4px;letter-spacing:-1px;}
+.hstat-l{font-size:12px;color:var(--txt3);font-weight:500;}
+
+.hero-right{position:relative;}
+.hero-photo-wrap{background:var(--w3);border-radius:24px;aspect-ratio:4/5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;position:relative;overflow:hidden;border:1px solid var(--bdr);}
+.hero-photo-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--blk);}
+.photo-ph{width:80px;height:80px;border-radius:50%;background:var(--bdr2);
+  display:flex;align-items:center;justify-content:center;font-size:28px;}
+.photo-hint{font-size:12px;color:var(--txt3);text-align:center;padding:0 20px;}
+.hero-badge{position:absolute;bottom:24px;left:20px;right:20px;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
+  border:1px solid var(--bdr);border-radius:16px;padding:16px 18px;
+  display:flex;align-items:center;gap:12px;}
+.hb-icon{width:40px;height:40px;background:var(--blk);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.hb-name{font-family:var(--fd);font-size:14px;font-weight:600;color:var(--txt);}
+.hb-sub{font-size:11px;color:var(--txt3);}
+.hero-tag-float{position:absolute;top:24px;right:-16px;
+  background:var(--blk);color:#fff;border-radius:12px;padding:10px 14px;
+  font-size:11px;font-weight:600;letter-spacing:.04em;white-space:nowrap;}
+.hero-tag-float span{color:var(--acc2);}
+
+/* TRUSTED BY */
+.trusted{border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+  padding:24px 60px;background:var(--w2);overflow:hidden;}
+.trusted-label{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--txt3);margin-bottom:16px;text-align:center;}
+.trusted-track{display:flex;gap:0;animation:trust 20s linear infinite;width:max-content;}
+.trusted-track:hover{animation-play-state:paused;}
+.t-logo{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--bdr2);padding:0 36px;white-space:nowrap;transition:color .3s;}
+.t-logo:hover{color:var(--txt3);}
+@keyframes trust{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:100px 60px;}
+.section.bg2{background:var(--w2);}
+.section.bgd{background:var(--blk);color:#fff;}
+
+.s-label{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--acc2);margin-bottom:12px;}
+.s-title{font-family:var(--fd);font-size:clamp(32px,4vw,52px);font-weight:400;
+  line-height:1.05;letter-spacing:-1.5px;margin-bottom:14px;}
+.s-title em{font-style:italic;color:var(--txt2);}
+.s-sub{font-size:15px;color:var(--txt2);line-height:1.75;max-width:500px;}
+.s-head{margin-bottom:64px;}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.svc-card{background:var(--w);border:1px solid var(--bdr);border-radius:20px;
+  padding:32px 28px;transition:all .3s;position:relative;overflow:hidden;}
+.svc-card:hover{border-color:var(--blk);transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(0,0,0,.08);}
+.svc-card::after{content:'→';position:absolute;bottom:24px;right:24px;
+  font-size:18px;color:var(--bdr2);transition:all .3s;}
+.svc-card:hover::after{color:var(--acc2);transform:translateX(4px);}
+.svc-num{font-family:var(--fd);font-size:13px;font-weight:600;color:var(--bdr2);
+  margin-bottom:20px;}
+.svc-icon{font-size:28px;margin-bottom:16px;}
+.svc-title{font-family:var(--fd);font-size:20px;font-weight:600;
+  line-height:1.2;margin-bottom:10px;letter-spacing:-.5px;}
+.svc-desc{font-size:13px;color:var(--txt2);line-height:1.75;margin-bottom:16px;}
+.svc-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.stag{font-size:11px;padding:4px 10px;border-radius:100px;
+  background:var(--w3);border:1px solid var(--bdr);color:var(--txt2);}
+.gulf-tag{background:rgba(255,77,28,.06);border-color:rgba(255,77,28,.2);color:var(--acc2);}
+
+/* PROJECTS */
+.proj-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:48px;}
+.pf{font-size:12px;font-weight:600;padding:8px 18px;border-radius:100px;
+  border:1px solid var(--bdr);color:var(--txt2);background:transparent;cursor:pointer;transition:all .2s;}
+.pf.on,.pf:hover{background:var(--blk);border-color:var(--blk);color:#fff;}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.proj-card{border-radius:20px;overflow:hidden;border:1px solid var(--bdr);
+  transition:all .3s;cursor:pointer;background:var(--w);}
+.proj-card:hover{border-color:var(--blk);box-shadow:0 16px 48px rgba(0,0,0,.1);transform:translateY(-4px);}
+.proj-card.wide{grid-column:span 2;}
+.proj-img{height:260px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;}
+.proj-card.wide .proj-img{height:320px;}
+.proj-tags-top{position:absolute;top:16px;left:16px;display:flex;gap:6px;flex-wrap:wrap;}
+.ptag-top{font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(8px);color:var(--txt);border:1px solid var(--bdr);}
+.view-hover{position:absolute;bottom:16px;right:16px;
+  background:var(--blk);color:#fff;font-size:11px;font-weight:600;
+  padding:8px 14px;border-radius:100px;opacity:0;transition:opacity .3s;
+  display:flex;align-items:center;gap:6px;}
+.proj-card:hover .view-hover{opacity:1;}
+.proj-body{padding:24px 26px 26px;}
+.proj-ind{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--acc2);margin-bottom:8px;}
+.proj-name{font-family:var(--fd);font-size:20px;font-weight:600;
+  letter-spacing:-.5px;line-height:1.2;margin-bottom:8px;}
+.proj-desc{font-size:13px;color:var(--txt2);line-height:1.65;margin-bottom:14px;}
+.proj-meta{display:flex;align-items:center;justify-content:space-between;}
+.proj-result{font-size:12px;font-weight:600;color:var(--txt);
+  display:flex;align-items:center;gap:5px;}
+.proj-result::before{content:'↑';color:var(--acc2);}
+.proj-loc{font-size:11px;color:var(--txt3);}
+.coming-card{border:2px dashed var(--bdr);border-radius:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:60px 40px;text-align:center;min-height:300px;background:var(--w2);}
+.coming-badge{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--w3);border:1px solid var(--bdr);border-radius:100px;
+  padding:5px 14px;color:var(--txt3);}
+.coming-t{font-family:var(--fd);font-size:16px;font-weight:400;color:var(--txt3);}
+.view-all-wrap{text-align:center;margin-top:48px;}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.process-steps{display:flex;flex-direction:column;gap:0;}
+.pstep{border-bottom:1px solid var(--bdr);padding:28px 0;display:flex;gap:20px;
+  transition:background .2s;cursor:default;}
+.pstep:first-child{border-top:1px solid var(--bdr);}
+.pstep:hover .ps-title{color:var(--acc2);}
+.ps-num{font-family:var(--fd);font-size:13px;font-weight:600;color:var(--bdr2);
+  min-width:28px;margin-top:2px;}
+.ps-content{}
+.ps-title{font-family:var(--fd);font-size:18px;font-weight:600;
+  letter-spacing:-.5px;margin-bottom:6px;transition:color .2s;}
+.ps-desc{font-size:13px;color:var(--txt2);line-height:1.7;}
+.process-cta{background:var(--w3);border:1px solid var(--bdr);border-radius:24px;
+  padding:48px 40px;text-align:center;}
+.pc-icon{font-size:40px;margin-bottom:20px;}
+.pc-title{font-family:var(--fd);font-size:26px;font-weight:600;
+  letter-spacing:-1px;margin-bottom:12px;line-height:1.1;}
+.pc-sub{font-size:14px;color:var(--txt2);line-height:1.7;margin-bottom:28px;}
+.pc-stats{display:flex;gap:24px;justify-content:center;margin-bottom:28px;}
+.pcs{text-align:center;}
+.pcs-n{font-family:var(--fd);font-size:30px;font-weight:600;color:var(--txt);letter-spacing:-1px;}
+.pcs-l{font-size:11px;color:var(--txt3);}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ap{border-radius:16px;overflow:hidden;background:var(--w3);border:1px solid var(--bdr);}
+.ap-main{grid-column:1/-1;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;color:var(--txt3);}
+.ap-side{aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  font-size:24px;color:var(--bdr2);}
+.ap-stat{background:var(--blk);border-radius:16px;aspect-ratio:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.aps-n{font-family:var(--fd);font-size:32px;font-weight:600;color:#fff;letter-spacing:-1px;}
+.aps-l{font-size:11px;color:rgba(255,255,255,.5);}
+.about-content .a-title{font-family:var(--fd);font-size:clamp(36px,4vw,52px);
+  font-weight:400;letter-spacing:-2px;line-height:.95;margin-bottom:8px;}
+.about-content .a-role{font-size:14px;color:var(--acc2);font-weight:600;margin-bottom:24px;}
+.about-content p{font-size:15px;color:var(--txt2);line-height:1.8;margin-bottom:16px;}
+.skills-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:28px 0;}
+.sk{display:flex;align-items:center;gap:10px;padding:12px 14px;
+  background:var(--w3);border:1px solid var(--bdr);border-radius:12px;transition:border-color .2s;}
+.sk:hover{border-color:var(--blk);}
+.sk-dot{width:6px;height:6px;border-radius:50%;background:var(--acc2);flex-shrink:0;}
+.sk-text{font-size:12px;font-weight:600;color:var(--txt);}
+.sk-sub{font-size:10px;color:var(--txt3);}
+
+/* TESTIMONIALS */
+.testi-wrap{position:relative;}
+.testi-slider{display:flex;flex-direction:column;gap:24px;}
+.tcard{background:var(--w);border:1px solid var(--bdr);border-radius:20px;padding:32px;
+  transition:border-color .3s;}
+.tcard:hover{border-color:var(--blk);}
+.tcard-stars{color:var(--acc2);font-size:14px;letter-spacing:2px;margin-bottom:16px;}
+.tcard-q{font-family:var(--fd);font-size:clamp(16px,2vw,22px);font-weight:400;
+  line-height:1.4;letter-spacing:-.5px;margin-bottom:24px;color:var(--txt);}
+.tcard-q em{font-style:italic;color:var(--txt2);}
+.tcard-ph{font-size:14px;color:var(--txt3);font-style:italic;}
+.tcard-person{display:flex;align-items:center;gap:12px;}
+.tcard-avatar{width:44px;height:44px;border-radius:50%;background:var(--w3);
+  border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.tcard-name{font-size:13px;font-weight:700;color:var(--txt);}
+.tcard-role{font-size:12px;color:var(--txt3);}
+.tcard-featured{grid-column:1/-1;}
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.trust-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px;justify-content:center;}
+.tb{font-size:12px;font-weight:600;padding:9px 18px;border-radius:100px;
+  background:var(--w3);border:1px solid var(--bdr);color:var(--txt2);
+  display:flex;align-items:center;gap:6px;}
+.tb::before{content:'✓';color:var(--acc2);}
+
+/* PACKAGES */
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.pkg{background:var(--w);border:1px solid var(--bdr);border-radius:24px;padding:36px 32px;
+  position:relative;transition:all .3s;}
+.pkg:hover{border-color:var(--blk);box-shadow:0 12px 40px rgba(0,0,0,.08);}
+.pkg.feat{background:var(--blk);border-color:var(--blk);color:#fff;}
+.pkg-pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--acc2);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:5px 16px;border-radius:100px;white-space:nowrap;}
+.pkg-name{font-family:var(--fd);font-size:24px;font-weight:600;
+  letter-spacing:-.5px;margin-bottom:6px;}
+.pkg-price{font-size:13px;color:var(--txt2);margin-bottom:28px;font-weight:500;}
+.pkg.feat .pkg-price{color:rgba(255,255,255,.6);}
+.pkg-list{list-style:none;margin-bottom:28px;}
+.pkg-list li{font-size:13px;color:var(--txt2);padding:9px 0;
+  border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px;}
+.pkg.feat .pkg-list li{color:rgba(255,255,255,.7);border-bottom-color:rgba(255,255,255,.1);}
+.pkg-list li:last-child{border-bottom:none;}
+.pkg-list li::before{content:'→';color:var(--acc2);font-size:12px;flex-shrink:0;}
+.pkg.feat .pkg-list li::before{color:rgba(255,77,28,.7);}
+.pkg-btn{width:100%;padding:14px;border-radius:100px;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .2s;text-align:center;text-decoration:none;display:block;border:none;}
+.pkg-btn.out{background:transparent;color:var(--txt);border:1px solid var(--bdr2);}
+.pkg-btn.out:hover{background:var(--blk);color:#fff;border-color:var(--blk);}
+.pkg-btn.wht{background:#fff;color:var(--blk);}
+.pkg-btn.wht:hover{background:var(--acc2);color:#fff;}
+
+/* CTA SECTION */
+.cta-section{background:var(--blk);padding:100px 60px;text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);
+  width:600px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,77,28,.1) 0%,transparent 65%);pointer-events:none;}
+.cta-title{font-family:var(--fd);font-size:clamp(40px,6vw,72px);
+  font-weight:400;letter-spacing:-2px;line-height:1;color:#fff;margin-bottom:16px;}
+.cta-title em{font-style:italic;color:rgba(255,255,255,.4);}
+.cta-sub{font-size:16px;color:rgba(255,255,255,.6);max-width:500px;margin:0 auto 40px;line-height:1.7;}
+.cta-contacts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:48px;}
+.cc{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.6);font-size:14px;text-decoration:none;transition:color .2s;}
+.cc:hover{color:#fff;}
+.cc-icon{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;font-size:14px;}
+
+/* CONTACT FORM */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.contact-left .c-title{font-family:var(--fd);font-size:clamp(36px,4.5vw,54px);
+  font-weight:400;letter-spacing:-2px;line-height:1;margin-bottom:18px;}
+.contact-left .c-title span{font-style:italic;color:var(--txt2);}
+.contact-left .c-sub{font-size:15px;color:var(--txt2);line-height:1.75;margin-bottom:36px;}
+.cpills{display:flex;flex-direction:column;gap:8px;}
+.cp{display:flex;align-items:center;gap:14px;padding:16px 18px;
+  border:1px solid var(--bdr);border-radius:16px;text-decoration:none;transition:all .2s;}
+.cp:hover{border-color:var(--blk);background:var(--w3);}
+.cp-ic{width:36px;height:36px;border-radius:10px;background:var(--w3);
+  border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.cp-lbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--txt3);margin-bottom:2px;}
+.cp-val{font-size:13px;color:var(--txt);font-weight:500;}
+.form-wrap{background:var(--w3);border:1px solid var(--bdr);border-radius:24px;padding:36px;}
+.fr{margin-bottom:16px;}
+.fr label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--txt3);display:block;margin-bottom:8px;}
+.fr input,.fr select,.fr textarea{width:100%;background:var(--w);border:1px solid var(--bdr);
+  border-radius:12px;padding:13px 16px;font-size:14px;color:var(--txt);font-family:var(--fb);
+  outline:none;transition:border-color .2s;}
+.fr input:focus,.fr select:focus,.fr textarea:focus{border-color:var(--blk);}
+.fr textarea{height:110px;resize:vertical;}
+.fsub{width:100%;padding:15px;background:var(--blk);border:none;border-radius:100px;
+  font-size:13px;font-weight:600;color:#fff;cursor:pointer;font-family:var(--fb);
+  transition:all .2s;letter-spacing:.02em;}
+.fsub:hover{background:var(--acc2);transform:translateY(-1px);}
+
+/* CASE STUDY MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(13,13,13,.7);z-index:9000;
+  display:flex;align-items:flex-start;justify-content:center;
+  overflow-y:auto;padding:60px 20px;opacity:0;pointer-events:none;transition:opacity .3s;
+  backdrop-filter:blur(8px);}
+.modal-bg.open{opacity:1;pointer-events:all;}
+.modal{background:var(--w);border:1px solid var(--bdr);border-radius:28px;
+  width:100%;max-width:760px;overflow:hidden;margin:auto;position:relative;}
+.modal-head{padding:40px 44px 32px;border-bottom:1px solid var(--bdr);}
+.m-close{position:absolute;top:20px;right:20px;background:var(--w3);border:1px solid var(--bdr);
+  color:var(--txt2);width:36px;height:36px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s;}
+.m-close:hover{background:var(--blk);color:#fff;border-color:var(--blk);}
+.m-cat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--acc2);margin-bottom:8px;}
+.m-title{font-family:var(--fd);font-size:26px;font-weight:600;
+  letter-spacing:-.5px;margin-bottom:4px;}
+.m-ind{font-size:13px;color:var(--txt3);}
+.modal-body{padding:36px 44px;}
+.cs-sec{margin-bottom:28px;}
+.cs-lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--txt3);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--bdr);}
+.cs-txt{font-size:14px;color:var(--txt2);line-height:1.8;}
+.cs-img{background:var(--w3);border:1px solid var(--bdr);border-radius:16px;
+  height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;margin-top:10px;}
+.cs-img-icon{font-size:32px;opacity:.3;}
+.cs-img-hint{font-size:12px;color:var(--txt3);}
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;}
+.rbox{background:var(--w3);border:1px solid var(--bdr);border-radius:16px;padding:20px;text-align:center;}
+.rbox-n{font-family:var(--fd);font-size:30px;font-weight:600;
+  color:var(--txt);letter-spacing:-1px;line-height:1;margin-bottom:4px;}
+.rbox-l{font-size:11px;color:var(--txt3);}
+.svcs-used{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.su{font-size:11px;padding:4px 12px;border-radius:100px;
+  background:var(--w3);border:1px solid var(--bdr);color:var(--txt2);}
+
+/* FOOTER */
+footer{background:var(--w2);border-top:1px solid var(--bdr);padding:60px 60px 32px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.f-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.f-logo-mark{width:32px;height:32px;background:var(--blk);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-family:var(--fd);
+  font-size:12px;font-weight:700;color:#fff;}
+.f-logo-text{font-family:var(--fd);font-size:16px;font-weight:600;color:var(--txt);}
+.f-logo-text span{color:var(--acc2);}
+.f-desc{font-size:13px;color:var(--txt3);line-height:1.7;margin-bottom:20px;max-width:260px;}
+.f-socials{display:flex;gap:8px;}
+.fs{width:34px;height:34px;border-radius:50%;border:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;
+  color:var(--txt3);text-decoration:none;transition:all .2s;}
+.fs:hover{background:var(--blk);border-color:var(--blk);color:#fff;}
+.f-col h4{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--txt3);margin-bottom:16px;}
+.f-col ul{list-style:none;}
+.f-col li{margin-bottom:10px;}
+.f-col a{font-size:13px;color:var(--txt2);text-decoration:none;transition:color .2s;}
+.f-col a:hover{color:var(--txt);}
+.footer-bottom{border-top:1px solid var(--bdr);padding-top:24px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.f-copy{font-size:12px;color:var(--txt3);}
+.f-copy span{color:var(--acc2);}
+
+/* WA */
+.wa{position:fixed;bottom:28px;right:28px;z-index:990;width:52px;height:52px;
+  background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:22px;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.3);transition:transform .2s;}
+.wa:hover{transform:scale(1.1);}
+
+/* ANIMATIONS */
+.fu{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.fu.in{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav,footer,.hero,.section,.cta-section{padding-left:36px;padding-right:36px;}
+  .hero{grid-template-columns:1fr;gap:48px;padding-top:110px;}
+  .hero-right{display:none;}
+  .about-grid,.contact-grid,.process-grid{grid-template-columns:1fr;gap:48px;}
+  .svc-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+}
+@media(max-width:640px){
+  nav{padding:0 20px;}
+  .nav-links,.nav-cta{display:none;}
+  .hbg{display:flex;}
+  .hero,.section,.cta-section,footer{padding-left:20px;padding-right:20px;}
+  .hero{padding-top:100px;}
+  .svc-grid,.proj-grid,.pkg-grid,.testi-grid{grid-template-columns:1fr;}
+  .proj-card.wide{grid-column:auto;}
+  .hero-stats{flex-wrap:wrap;gap:24px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .results-grid{grid-template-columns:1fr 1fr;}
+  .modal-head,.modal-body{padding:24px 20px;}
+  .cta-section{padding-top:70px;padding-bottom:70px;}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">TC</div>
+    <div class="logo-text">Tech<span>Cadmy</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About Me</a></li>
+    <li><a href="#packages">Packages</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Contact Me</a>
+  <button class="hbg" onclick="togMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mnav" id="mnav">
+  <a href="#services" onclick="togMob()">Services</a>
+  <a href="#projects" onclick="togMob()">Projects</a>
+  <a href="#about" onclick="togMob()">About Me</a>
+  <a href="#packages" onclick="togMob()">Packages</a>
+  <a href="#contact" class="btn-dark" onclick="togMob()">Contact Me</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <div class="hero-tag-dot"></div>
+      <span class="hero-tag-text">Digital Growth Authority · Pakistan → Global</span>
+    </div>
+    <h1>
+      Growing brands<br>
+      <em>that people</em><br>
+      <span class="acc-word">trust.</span>
+    </h1>
+    <p class="hero-desc">I'm <strong>[Your Name]</strong> — Founder of TechCadmy. I help e-commerce brands, sports franchises, schools, and businesses grow their online presence through strategy, design, and high-converting advertising.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-dark">Book a Free Call</a>
+      <a href="#projects" class="btn-light">View My Work →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n" data-target="50" data-sfx="+">0</div><div class="hstat-l">Brands Grown</div></div>
+      <div class="hstat"><div class="hstat-n" data-target="3" data-sfx="x">0</div><div class="hstat-l">Avg. ROAS</div></div>
+      <div class="hstat"><div class="hstat-n" data-target="200" data-sfx="+">0</div><div class="hstat-l">Students Trained</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <div class="photo-ph">👤</div>
+      <div class="photo-hint">Upload your professional headshot<br><span style="font-size:10px;color:var(--bdr2)">High contrast · Solid background</span></div>
+      <div class="hero-badge">
+        <div class="hb-icon">🎓</div>
+        <div>
+          <div class="hb-name">TechCadmy Academy</div>
+          <div class="hb-sub">Founder · [200]+ Students · Pakistan</div>
+        </div>
+      </div>
+      <div class="hero-tag-float">Pakistan → <span>Global</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED BY -->
+<div class="trusted">
+  <div class="trusted-label">Trusted by businesses across industries</div>
+  <div style="overflow:hidden;">
+    <div class="trusted-track">
+      <span class="t-logo">Sports Franchises</span>
+      <span class="t-logo">E-commerce Brands</span>
+      <span class="t-logo">Electronics Agencies</span>
+      <span class="t-logo">Schools & Colleges</span>
+      <span class="t-logo">Food & Hospitality</span>
+      <span class="t-logo">Real Estate</span>
+      <span class="t-logo">Fashion Brands</span>
+      <span class="t-logo">International Businesses</span>
+      <span class="t-logo">SPORTS Franchises</span>
+      <span class="t-logo">E-commerce Brands</span>
+      <span class="t-logo">Electronics Agencies</span>
+      <span class="t-logo">Schools & Colleges</span>
+      <span class="t-logo">Food & Hospitality</span>
+      <span class="t-logo">Real Estate</span>
+      <span class="t-logo">Fashion Brands</span>
+      <span class="t-logo">International Businesses</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section bg2" id="services">
+  <div class="s-head fu">
+    <div class="s-label">What I Do</div>
+    <div class="s-title">Look at my <em>services</em></div>
+    <div class="s-sub">If you are looking for someone who will help you build your digital presence and grow your business — congratulations, you found them.</div>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card fu">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">🛒</div>
+      <div class="svc-title">E-commerce Growth & Strategy</div>
+      <div class="svc-desc">From Shopify setup to full-funnel ad campaigns — complete e-commerce ecosystems that consistently sell. Not just a website — a full growth engine.</div>
+      <div class="svc-tags"><span class="stag">Shopify</span><span class="stag">WooCommerce</span><span class="stag">Conversion</span></div>
+    </div>
+    <div class="svc-card fu" style="transition-delay:.07s">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">📣</div>
+      <div class="svc-title">Meta & Snapchat Advertising</div>
+      <div class="svc-desc">High-ROAS paid campaigns on Facebook, Instagram, and Snapchat. We engineer results with data-driven targeting — not just boost posts.</div>
+      <div class="svc-tags"><span class="stag">Facebook Ads</span><span class="stag">Instagram</span><span class="stag gulf-tag">★ Snapchat / Gulf</span></div>
+    </div>
+    <div class="svc-card fu" style="transition-delay:.14s">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">🎨</div>
+      <div class="svc-title">Brand Identity & Design</div>
+      <div class="svc-desc">Logos, poster design, brand guidelines, and visual systems that make businesses unforgettable. International-standard design for every platform.</div>
+      <div class="svc-tags"><span class="stag">Logo Design</span><span class="stag">Poster</span><span class="stag">Brand Guide</span></div>
+    </div>
+    <div class="svc-card fu">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">💻</div>
+      <div class="svc-title">Website Design & Development</div>
+      <div class="svc-desc">Conversion-optimised websites that load fast, rank on Google, and turn visitors into customers — built for every device and every industry.</div>
+      <div class="svc-tags"><span class="stag">UI/UX</span><span class="stag">WordPress</span><span class="stag">SEO</span></div>
+    </div>
+    <div class="svc-card fu" style="transition-delay:.07s">
+      <div class="svc-num">05</div>
+      <div class="svc-icon">📈</div>
+      <div class="svc-title">Full Digital Marketing</div>
+      <div class="svc-desc">SEO, content strategy, social media management, Google Ads, and email marketing — a complete digital presence that grows every month.</div>
+      <div class="svc-tags"><span class="stag">SEO</span><span class="stag">Google Ads</span><span class="stag">Social Media</span></div>
+    </div>
+    <div class="svc-card fu" style="transition-delay:.14s">
+      <div class="svc-num">06</div>
+      <div class="svc-icon">🎓</div>
+      <div class="svc-title">TechCadmy Academy</div>
+      <div class="svc-desc">Teaching [200]+ students the skills to build and grow businesses online. Pakistan's most practical digital marketing and design academy.</div>
+      <div class="svc-tags"><span class="stag">Training</span><span class="stag">Mentorship</span><span class="stag gulf-tag">★ Founder's Project</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="s-head fu">
+    <div class="s-label">Selected Projects</div>
+    <div class="s-title">Real results.<br><em>Real brands.</em></div>
+    <div class="s-sub">Over the years I've partnered with businesses of all sizes to create measurable online growth. Here are a few that I'm most proud of.</div>
+  </div>
+  <div class="proj-filter fu">
+    <button class="pf on" onclick="flt('all',this)">All Work</button>
+    <button class="pf" onclick="flt('ecom',this)">E-commerce</button>
+    <button class="pf" onclick="flt('ads',this)">Ads</button>
+    <button class="pf" onclick="flt('brand',this)">Branding</button>
+    <button class="pf" onclick="flt('sports',this)">Sports</button>
+    <button class="pf" onclick="flt('edu',this)">Education</button>
+    <button class="pf" onclick="flt('web',this)">Websites</button>
+  </div>
+  <div class="proj-grid" id="pgrid">
+
+    <div class="proj-card wide fu" data-cat="ecom brand" onclick="openM('p1')">
+      <div class="proj-img" style="background:linear-gradient(135deg,#1a0e08,#2d1505);">
+        <div class="proj-tags-top">
+          <span class="ptag-top">E-commerce</span>
+          <span class="ptag-top">Featured</span>
+        </div>
+        <div class="view-hover">View Case Study →</div>
+        <div style="display:flex;align-items:center;gap:48px;padding:0 60px;">
+          <div style="text-align:center;">
+            <div style="font-size:11px;letter-spacing:.15em;color:rgba(255,77,28,.6);margin-bottom:6px;font-family:'Manrope',sans-serif;font-weight:600;">BEFORE</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.3);line-height:1.6;font-family:'Manrope',sans-serif;">No digital presence<br>No ads · Struggling sales</div>
+          </div>
+          <div style="font-family:'Fraunces',serif;font-size:48px;color:var(--acc2);">→</div>
+          <div style="text-align:center;">
+            <div style="font-size:11px;letter-spacing:.15em;color:var(--acc2);margin-bottom:6px;font-family:'Manrope',sans-serif;font-weight:600;">AFTER</div>
+            <div style="font-family:'Fraunces',serif;font-size:72px;font-weight:600;color:var(--acc2);line-height:1;">3X</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.4);font-family:'Manrope',sans-serif;">Revenue in 60 days</div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-ind">E-commerce · Retail</div>
+        <div class="proj-name">Complete E-commerce Brand Transformation</div>
+        <div class="proj-desc">Full digital overhaul for a retail brand — new identity, website, Meta ad funnel, and product photography direction. The complete before-to-after journey.</div>
+        <div class="proj-meta">
+          <div class="proj-result">3X Revenue · 75% Lower Cost Per Lead</div>
+          <div class="proj-loc">Pakistan</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card fu" data-cat="sports brand" onclick="openM('p2')">
+      <div class="proj-img" style="background:linear-gradient(135deg,#081020,#0d1a30);">
+        <div class="proj-tags-top"><span class="ptag-top">Sports</span><span class="ptag-top">PSL</span></div>
+        <div class="view-hover">View Case Study →</div>
+        <div style="text-align:center;">
+          <div style="font-size:11px;letter-spacing:.18em;color:#3B8BD4;margin-bottom:8px;font-weight:700;">MATCH DAY</div>
+          <div style="font-family:'Fraunces',serif;font-size:42px;font-weight:600;color:#fff;line-height:1;">PSL<br><span style="color:#3B8BD4;">Digital</span></div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-ind">Sports · Cricket · PSL</div>
+        <div class="proj-name">PSL Franchise Digital Package</div>
+        <div class="proj-desc">Complete social media and digital branding system — match-day graphics, player cards, fan engagement strategy.</div>
+        <div class="proj-meta">
+          <div class="proj-result">Full Digital System Delivered</div>
+          <div class="proj-loc">Pakistan</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card fu" data-cat="edu brand" onclick="openM('p4')" style="transition-delay:.07s">
+      <div class="proj-img" style="background:linear-gradient(135deg,#071008,#0d1a0e);">
+        <div class="proj-tags-top"><span class="ptag-top">Education</span><span class="ptag-top">Academy</span></div>
+        <div class="view-hover">View Case Study →</div>
+        <div style="text-align:center;">
+          <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:600;color:#8dc93f;line-height:1.1;">TechCadmy</div>
+          <div style="font-size:11px;color:rgba(141,201,63,.5);margin-top:8px;font-weight:600;letter-spacing:.1em;">[200]+ STUDENTS</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-ind">Education · Your Own Academy</div>
+        <div class="proj-name">TechCadmy — Full Brand & System</div>
+        <div class="proj-desc">Complete brand identity, website, and marketing system for Pakistan's digital skills academy — built from scratch.</div>
+        <div class="proj-meta">
+          <div class="proj-result">[200]+ Students Enrolled</div>
+          <div class="proj-loc">Pakistan</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card wide fu" data-cat="ads" onclick="openM('p7')">
+      <div class="proj-img" style="background:linear-gradient(135deg,#120d00,#1f1600);">
+        <div class="proj-tags-top"><span class="ptag-top">★ Rare Skill</span><span class="ptag-top">Gulf Market</span></div>
+        <div class="view-hover">View Case Study →</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0 60px;width:100%;">
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(255,184,0,.7);margin-bottom:10px;">SNAPCHAT ADS SPECIALIST</div>
+            <div style="font-family:'Fraunces',serif;font-size:52px;font-weight:600;color:var(--acc2);line-height:1;letter-spacing:-2px;">Snapchat<br>Gulf Market.</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-family:'Fraunces',serif;font-size:80px;font-weight:300;color:rgba(255,184,0,.08);line-height:1;">#1</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.3);">Platform in Saudi Arabia, UAE, Kuwait</div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-ind">Snapchat Ads · Gulf Region · International</div>
+        <div class="proj-name">Snapchat Ads Specialist — Gulf Market Campaign</div>
+        <div class="proj-desc">Your international unlock. Snapchat is the #1 platform in Saudi Arabia, UAE, and Kuwait — and almost nobody from Pakistan specialises in it. This project brings Gulf enquiries.</div>
+        <div class="proj-meta">
+          <div class="proj-result">Gulf Market Breakthrough · [X]x ROAS</div>
+          <div class="proj-loc">UAE / Saudi Arabia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card fu" data-cat="ads ecom" onclick="openM('p3')">
+      <div class="proj-img" style="background:linear-gradient(135deg,#100800,#1a0d00);">
+        <div class="proj-tags-top"><span class="ptag-top">Meta Ads</span><span class="ptag-top">Electronics</span></div>
+        <div class="view-hover">View →</div>
+        <div style="text-align:center;">
+          <div style="font-family:'Fraunces',serif;font-size:48px;font-weight:600;color:var(--acc2);line-height:1;">[Rs 45]</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:6px;font-weight:600;letter-spacing:.1em;">COST PER LEAD</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-ind">Electronics · Meta Ads</div>
+        <div class="proj-name">Electronics Brand Meta Ads Campaign</div>
+        <div class="proj-desc">Full-funnel Meta campaign — awareness, consideration, conversion. 75% reduction in cost per lead.</div>
+        <div class="proj-meta"><div class="proj-result">75% Lower CPL · [X]x ROAS</div><div class="proj-loc">Pakistan</div></div>
+      </div>
+    </div>
+
+    <div class="proj-card fu" data-cat="edu ads" onclick="openM('p5')" style="transition-delay:.07s">
+      <div class="proj-img" style="background:linear-gradient(135deg,#100510,#1a0a1a);">
+        <div class="proj-tags-top"><span class="ptag-top">Education</span></div>
+        <div class="view-hover">View →</div>
+        <div style="text-align:center;">
+          <div style="font-family:'Fraunces',serif;font-size:52px;font-weight:600;color:#D4537E;line-height:1;">[340]</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:6px;font-weight:600;letter-spacing:.1em;">NEW ADMISSIONS</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-ind">Schools · Colleges</div>
+        <div class="proj-name">School Admissions Campaign</div>
+        <div class="proj-desc">Digital marketing system for an educational institution — parent-targeting Facebook ads, WhatsApp broadcast, Google ads.</div>
+        <div class="proj-meta"><div class="proj-result">[340] New Enrolments</div><div class="proj-loc">Pakistan</div></div>
+      </div>
+    </div>
+
+    <div class="proj-card fu" data-cat="web brand" onclick="openM('p8')">
+      <div class="proj-img" style="background:linear-gradient(135deg,#08101a,#0d1828);">
+        <div class="proj-tags-top"><span class="ptag-top">Web Design</span><span class="ptag-top">3 Industries</span></div>
+        <div class="view-hover">View →</div>
+        <div style="text-align:center;padding:20px;">
+          <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:600;color:#85B7EB;letter-spacing:-1px;">Website<br>Design</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:8px;font-weight:600;letter-spacing:.1em;">3 INDUSTRIES</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-ind">Web Design · UI/UX</div>
+        <div class="proj-name">Website Design Showcase</div>
+        <div class="proj-desc">Three websites, three industries — retail, education, and service. Desktop and mobile views.</div>
+        <div class="proj-meta"><div class="proj-result">3 Industries Covered</div><div class="proj-loc">Pakistan</div></div>
+      </div>
+    </div>
+
+    <div class="proj-card coming-card fu" data-cat="all">
+      <div class="coming-badge">Coming Soon</div>
+      <div class="coming-t">[Your next project or case study]</div>
+    </div>
+
+  </div>
+  <div class="view-all-wrap fu">
+    <a href="#contact" class="btn-dark">View All Projects</a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section bg2" id="process">
+  <div class="process-grid">
+    <div>
+      <div class="s-head fu">
+        <div class="s-label">My Process</div>
+        <div class="s-title">My process that<br><em>helps clients</em><br>2x their revenue</div>
+      </div>
+      <div class="process-steps fu">
+        <div class="pstep">
+          <div class="ps-num">01</div>
+          <div class="ps-content">
+            <div class="ps-title">Discover your problem</div>
+            <div class="ps-desc">Deep-dive into your business, your current digital presence, your competitors, and your growth goals. No assumptions — only research.</div>
+          </div>
+        </div>
+        <div class="pstep">
+          <div class="ps-num">02</div>
+          <div class="ps-content">
+            <div class="ps-title">Competitive market research</div>
+            <div class="ps-desc">Analyse your competitors' digital strategy, find the gaps, and identify opportunities they're missing. Your advantage starts here.</div>
+          </div>
+        </div>
+        <div class="pstep">
+          <div class="ps-num">03</div>
+          <div class="ps-content">
+            <div class="ps-title">Strategy & execution</div>
+            <div class="ps-desc">Build the complete digital growth system — ads, design, website, content — and execute it with precision and speed.</div>
+          </div>
+        </div>
+        <div class="pstep">
+          <div class="ps-num">04</div>
+          <div class="ps-content">
+            <div class="ps-title">Results & scale</div>
+            <div class="ps-desc">Measure results, optimise what's working, kill what isn't, and scale what's performing. Continuous growth, not a one-time project.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fu" style="transition-delay:.1s">
+      <div class="process-cta">
+        <div class="pc-icon">🚀</div>
+        <div class="pc-title">Ready to grow your business online?</div>
+        <div class="pc-sub">From PSL franchises to international brands — every business that wants to grow online starts with a conversation. Let's have ours.</div>
+        <div class="pc-stats">
+          <div class="pcs"><div class="pcs-n" data-target="50" data-sfx="+">0</div><div class="pcs-l">Brands Grown</div></div>
+          <div class="pcs"><div class="pcs-n" data-target="200" data-sfx="+">0</div><div class="pcs-l">Students</div></div>
+          <div class="pcs"><div class="pcs-n" data-target="6">0</div><div class="pcs-l">Industries</div></div>
+        </div>
+        <a href="#contact" class="btn-dark" style="display:inline-block;padding:14px 32px;">Book a Free Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="fu">
+      <div class="about-photos">
+        <div class="ap ap-main">
+          <div style="font-size:32px;opacity:.3;">👤</div>
+          <div style="font-size:12px;color:var(--txt3);">Upload your professional photo</div>
+        </div>
+        <div class="ap ap-side">📱</div>
+        <div class="ap ap-stat">
+          <div class="aps-n" data-target="15" data-sfx="+">0</div>
+          <div class="aps-l">Years Vision</div>
+        </div>
+        <div class="ap ap-side" style="background:var(--blk3);">🌍</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="s-label fu"><div junaid="" khan=""></div></div>
+      <div class="a-title fu" style="transition-delay:.05s">[YOUR<br>FULL<br>NAME]</div>
+      <div class="a-role fu" style="transition-delay:.1s">Digital Growth Strategist · Founder, TechCadmy</div>
+      <p class="fu" style="transition-delay:.15s">I help e-commerce brands, sports franchises, schools, electronics retailers, and physical businesses grow their online presence and revenue through strategy, design, and high-converting paid advertising.</p>
+      <p class="fu" style="transition-delay:.18s">As the founder of TechCadmy — Pakistan's digital skills academy — I don't just run campaigns. I build complete digital growth systems and teach others to do the same. I understand marketing from both sides: as an educator AND a practitioner.</p>
+      <div class="skills-list fu" style="transition-delay:.22s">
+        <div class="sk"><div class="sk-dot"></div><div><div class="sk-text">E-commerce & Shopify</div><div class="sk-sub">Full store setup & scaling</div></div></div>
+        <div class="sk"><div class="sk-dot"></div><div><div class="sk-text">Meta Ads</div><div class="sk-sub">Facebook & Instagram</div></div></div>
+        <div class="sk"><div class="sk-dot"></div><div><div class="sk-text">Snapchat Ads</div><div class="sk-sub">Gulf Market Specialist</div></div></div>
+        <div class="sk"><div class="sk-dot"></div><div><div class="sk-text">Brand & Design</div><div class="sk-sub">Logo · Poster · Identity</div></div></div>
+        <div class="sk"><div class="sk-dot"></div><div><div class="sk-text">Web Design & Dev</div><div class="sk-sub">UI/UX · WordPress</div></div></div>
+        <div class="sk"><div class="sk-dot"></div><div><div class="sk-text">Digital Marketing</div><div class="sk-sub">SEO · Google Ads · Social</div></div></div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;" class="fu" style="transition-delay:.26s">
+        <a href="#contact" class="btn-dark">Work With Me</a>
+        <a href="#" class="btn-light">Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section bg2" id="testimonials">
+  <div class="s-head fu">
+    <div class="s-label">Client Testimonials</div>
+    <div class="s-title">Here is some <em>love</em><br>from my clients.</div>
+    <div class="s-sub">Here are some kind words from clients and TechCadmy students around the world. Hope you'll be here next.</div>
+  </div>
+  <div class="testi-grid fu">
+    <div class="tcard tcard-featured" style="grid-column:1/-1;">
+      <div class="tcard-stars">★★★★★</div>
+      <div class="tcard-q tcard-ph"><em>"[Add your best client testimonial here. Quote their exact words — what result did they get? What made the experience special? A specific number makes this 10x more credible.]"</em></div>
+      <div class="tcard-person">
+        <div class="tcard-avatar">👤</div>
+        <div>
+          <div class="tcard-name">[Client Name]</div>
+          <div class="tcard-role">[Business Type] at [Company Name] · [City, Country]</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <div class="tcard-q tcard-ph">"[TechCadmy student success story — what did they learn, what did they build, and how did it change their career or business?]"</div>
+      <div class="tcard-person">
+        <div class="tcard-avatar">🎓</div>
+        <div>
+          <div class="tcard-name">[Student Name]</div>
+          <div class="tcard-role">TechCadmy Graduate · [City]</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <div class="tcard-q tcard-ph">"[Third testimonial — ideally a different industry. E-commerce, sports, or education client showing a concrete result.]"</div>
+      <div class="tcard-person">
+        <div class="tcard-avatar">💼</div>
+        <div>
+          <div class="tcard-name">[Client Name]</div>
+          <div class="tcard-role">[Business] · [Country]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="trust-bar fu">
+    <div class="tb">Meta Business Partner</div>
+    <div class="tb">Snapchat Ads Certified</div>
+    <div class="tb">Shopify Partner</div>
+    <div class="tb">Google Ads Certified</div>
+    <div class="tb">WordPress Developer</div>
+    <div class="tb">TechCadmy Founder</div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section" id="packages">
+  <div class="s-head fu">
+    <div class="s-label">Invest in Growth</div>
+    <div class="s-title">Choose your <em>growth</em> plan</div>
+    <div class="s-sub">Every package includes strategy, execution, and monthly reporting. No hidden costs. No surprises.</div>
+  </div>
+  <div class="pkg-grid fu">
+    <div class="pkg">
+      <div class="pkg-name">Starter</div>
+      <div class="pkg-price">[Rs X,XXX / month] · or custom quote</div>
+      <ul class="pkg-list">
+        <li>Social media management (3 platforms)</li>
+        <li>10 graphic posts per month</li>
+        <li>Basic Meta Ads setup</li>
+        <li>Monthly performance report</li>
+        <li>WhatsApp support</li>
+      </ul>
+      <a href="#contact" class="pkg-btn out">Get Started →</a>
+    </div>
+    <div class="pkg feat">
+      <div class="pkg-pop">Most Popular</div>
+      <div class="pkg-name">Growth</div>
+      <div class="pkg-price">[Rs X,XXX / month] · or custom quote</div>
+      <ul class="pkg-list">
+        <li>Full social media management</li>
+        <li>Meta + Snapchat ad campaigns</li>
+        <li>20 graphic posts per month</li>
+        <li>Website design or optimisation</li>
+        <li>SEO setup + monthly audit</li>
+        <li>Bi-weekly strategy calls</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="#contact" class="pkg-btn wht">Get Started →</a>
+    </div>
+    <div class="pkg">
+      <div class="pkg-name">Elite</div>
+      <div class="pkg-price">Custom Quote · Full Agency</div>
+      <ul class="pkg-list">
+        <li>Complete digital growth system</li>
+        <li>All platforms — Meta, Snap, Google</li>
+        <li>Full brand identity design</li>
+        <li>Website design + development</li>
+        <li>E-commerce setup & management</li>
+        <li>Dedicated account manager</li>
+        <li>Weekly strategy + reporting</li>
+      </ul>
+      <a href="#contact" class="pkg-btn out">Request Quote →</a>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--txt3);">Not sure which plan? <a href="#contact" style="color:var(--acc2);text-decoration:none;font-weight:600;">Let's talk and find the right fit →</a></p>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="s-label" style="color:rgba(255,77,28,.8);margin-bottom:16px;text-align:center;">Have a project in mind?</div>
+  <div class="cta-title">Let's work<br><em>together.</em></div>
+  <p class="cta-sub">I'm [Your Name] — a digital growth strategist working with brands looking to push boundaries and create real online results. PSL franchises, retail brands, schools, and international businesses — let's build.</p>
+  <a href="#contact" class="btn-dark" style="font-size:14px;padding:16px 36px;">Book a FREE Call</a>
+  <div class="cta-contacts">
+    <a href="mailto:[your@email.com]" class="cc"><div class="cc-icon">✉</div>[<junaid class="deals"></junaid>@gmail.com]</a>
+    <a href="tel:+923000000000" class="cc"><div class="cc-icon">📞</div>[+92 3490979639]</a>
+    <a href="#" class="cc"><div class="cc-icon">📍</div>Pakistan · Available Internationally</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div class="s-label fu">Let's Work Together</div>
+      <div class="c-title fu">Have projects<br>in mind?<br><span>Let's work<br>together.</span></div>
+      <p class="c-sub fu" style="transition-delay:.07s">PSL franchise, retail brand, school, electronics agency, or startup — if you want to grow online, I'm ready to build it with you. Pakistan and internationally.</p>
+      <div class="cpills fu" style="transition-delay:.14s">
+        <a href="mailto:[your@email.com]" class="cp"><div class="cp-ic">✉</div><div><div class="cp-lbl">Email</div><div class="cp-val">[junaid.deals@gmail.com]</div></div></a>
+        <a href="https://wa.me/923000000000" class="cp"><div class="cp-ic">💬</div><div><div class="cp-lbl">WhatsApp</div><div class="cp-val">[+92 3490979639]</div></div></a>
+        <a href="#" class="cp"><div class="cp-ic">in</div><div><div class="cp-lbl">LinkedIn</div><div class="cp-val">[linkedin.com/in/yourname]</div></div></a>
+        <a href="#" class="cp"><div class="cp-ic">Be</div><div><div class="cp-lbl">Behance</div><div class="cp-val">[behance.net/techcadmy]</div></div></a>
+      </div>
+    </div>
+    <div class="form-wrap fu" style="transition-delay:.1s">
+      <div class="fr"><label>Your Name</label><input type="text" placeholder="[Client Name]"></div>
+      <div class="fr"><label>Email Address</label><input type="email" placeholder="client@email.com"></div>
+      <div class="fr"><label>Business Type</label>
+        <select>
+          <option>E-commerce / Retail Brand</option>
+          <option>Electronics / Tech Agency</option>
+          <option>Sports Franchise</option>
+          <option>School / College / Academy</option>
+          <option>Food &amp; Hospitality</option>
+          <option>Other Business</option>
+        </select>
+      </div>
+      <div class="fr"><label>Your Message</label><textarea placeholder="Tell me about your business and what you want to achieve online..."></textarea></div>
+      <button class="fsub" onclick="submitF()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">
+        <div class="f-logo-mark">TC</div>
+        <div class="f-logo-text">Tech<span>Cadmy</span></div>
+      </div>
+      <div class="f-desc">Pakistan's digital growth authority. E-commerce, Meta Ads, Snapchat Ads, brand identity, and website design — serving businesses from Pakistan to the world.</div>
+      <div class="f-socials">
+        <a href="#" class="fs">in</a>
+        <a href="#" class="fs">ig</a>
+        <a href="#" class="fs">Be</a>
+        <a href="#" class="fs">wa</a>
+      </div>
+    </div>
+    <div class="f-col"><h4>Services</h4><ul>
+      <li><a href="#services">E-commerce Growth</a></li>
+      <li><a href="#services">Meta & Snap Ads</a></li>
+      <li><a href="#services">Brand Identity</a></li>
+      <li><a href="#services">Website Design</a></li>
+      <li><a href="#services">Digital Marketing</a></li>
+    </ul></div>
+    <div class="f-col"><h4>Industries</h4><ul>
+      <li><a href="#">Retail Brands</a></li>
+      <li><a href="#">Sports Franchises</a></li>
+      <li><a href="#">Electronics</a></li>
+      <li><a href="#">Education</a></li>
+      <li><a href="#">International</a></li>
+    </ul></div>
+    <div class="f-col"><h4>TechCadmy</h4><ul>
+      <li><a href="#">About the Academy</a></li>
+      <li><a href="#">Courses</a></li>
+      <li><a href="#">Enrol Now</a></li>
+      <li><a href="#">Student Success</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2025 <span>TechCadmy</span> · All Rights Reserved · Built in Pakistan, Growing the World</div>
+    <div class="f-copy">Digital Growth Authority · Pakistan → International</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/923000000000" class="wa" target="_blank">💬</a>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal" onclick="closeMOut(event)">
+  <div class="modal" id="mbox">
+    <div class="modal-head">
+      <button class="m-close" onclick="closeM()">✕</button>
+      <div class="m-cat" id="mCat"></div>
+      <div class="m-title" id="mTitle"></div>
+      <div class="m-ind" id="mInd"></div>
+    </div>
+    <div class="modal-body">
+      <div class="cs-sec"><div class="cs-lbl">The Challenge</div><div class="cs-txt" id="mChallenge"></div></div>
+      <div class="cs-sec"><div class="cs-lbl">Our Solution</div><div class="cs-txt" id="mSolution"></div></div>
+      <div class="cs-sec">
+        <div class="cs-lbl">Project Visual</div>
+        <div class="cs-img"><div class="cs-img-icon">🖼</div><div class="cs-img-hint">Add your screenshot, mockup or campaign image here · 1200×630px recommended</div></div>
+      </div>
+      <div class="cs-sec"><div class="cs-lbl">Results Achieved</div><div class="results-grid" id="mResults"></div></div>
+      <div class="cs-sec"><div class="cs-lbl">Services Used</div><div class="svcs-used" id="mSvcs"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const P={
+  p1:{cat:'E-commerce · Retail',title:'Complete E-commerce Brand Transformation',ind:'Retail / Online Store · Pakistan',challenge:'Client came with no digital presence, zero ad campaigns, and struggling offline sales. They were losing customers to competitors who had moved online. No logo, no website, no social media presence.',solution:'Built a complete growth system: new brand identity, conversion-optimised Shopify website, 3-stage Meta ad funnel (awareness → consideration → purchase), product photography direction, and social media content system.',results:[{n:'3X',l:'Revenue in 60 days'},{n:'75%',l:'Lower cost per lead'},{n:'[X]x',l:'ROAS achieved'}],svcs:['Brand Identity','Shopify Website','Meta Ads','Photography Direction','Social Media']},
+  p2:{cat:'Sports · Cricket',title:'PSL Franchise Digital Package',ind:'Sports Franchise · Pakistan Super League',challenge:'PSL franchises need a digital presence that matches the energy of live cricket — most lack a cohesive content system across match days, player announcements, and sponsor activations.',solution:'Designed a complete match-day content system: 6+ graphic templates, player announcement cards, fan engagement post series, sponsor integration mockups, brand voice guide, and 30-day content calendar.',results:[{n:'6+',l:'Match-day templates'},{n:'30',l:'Day content plan'},{n:'[X]%',l:'Engagement boost'}],svcs:['Sports Branding','Graphic Design','Social Strategy','Content Calendar','Sponsor Integration']},
+  p3:{cat:'Electronics · Meta Ads',title:'Electronics Brand Meta Ads Campaign',ind:'Electronics Retailer · Pakistan',challenge:'High cost per lead and low conversion from previous ad attempts. The brand was spending budget without a proper funnel, targeting too broadly, and using weak creative.',solution:'3-stage Meta funnel: top-of-funnel video awareness, middle-funnel carousel product ads, bottom-funnel dynamic retargeting with discount offers. Tested 3 creative variations per ad set.',results:[{n:'[X]x',l:'ROAS achieved'},{n:'Rs 45',l:'Cost per lead'},{n:'[X]%',l:'CTR above benchmark'}],svcs:['Meta Ads','Facebook Ads','Instagram Ads','Retargeting','Creative Strategy']},
+  p4:{cat:'Education · Academy',title:'TechCadmy — Full Brand & Academy System',ind:"Pakistan's Digital Skills Academy",challenge:"Pakistan lacked a practical, results-focused digital skills academy teaching real-world marketing, design, and e-commerce. TechCadmy was built from nothing to fill that gap.",solution:'Built TechCadmy from scratch: complete logo system and brand guidelines, responsive website with enrollment system, course poster series, social media template library, and Facebook/Instagram enrollment ad campaigns.',results:[{n:'[200]+',l:'Students enrolled'},{n:'[X]',l:'Courses launched'},{n:'[X]',l:'Cities reached'}],svcs:['Brand Identity','Website Design','Education Marketing','Social Media','Enrollment Ads']},
+  p5:{cat:'Education · Schools',title:'School & College Admissions Campaign',ind:'Educational Institution · Pakistan',challenge:'Most schools in Pakistan rely on word-of-mouth. This institution needed a complete digital admission system to compete with larger schools in the same city.',solution:'Complete admission funnel: Facebook/Instagram ads targeting parents 28–50, WhatsApp broadcast for warm leads, Google Search ads for local school keywords, retargeting of website visitors.',results:[{n:'[340]',l:'New enrolments'},{n:'Rs [X,XXX]',l:'Cost per admission'},{n:'[X]%',l:'Enquiry conversion'}],svcs:['Facebook Ads','Instagram Ads','WhatsApp Strategy','Google Ads','Parent Targeting']},
+  p7:{cat:'Snapchat Ads · Gulf Market',title:'Snapchat Ads Specialist — Gulf Market Campaign',ind:'Youth Brand · UAE / Saudi Arabia / Kuwait',challenge:'Snapchat is the #1 platform in Saudi Arabia, UAE, and Kuwait — yet almost no agency from Pakistan specialises in it. This brand needed Gulf market reach at scale.',solution:'Complete Snapchat campaign: 5-part story ad sequence, single image and collection ad formats, Gulf audience targeting with lookalike expansion, A/B test of 3 creative variants.',results:[{n:'[X]x',l:'ROAS achieved'},{n:'[X,XXX]',l:'Purchases driven'},{n:'[X.X%]',l:'CTR achieved'}],svcs:['Snapchat Ads','Story Ads','Gulf Strategy','Creative Design','Audience Targeting']},
+  p8:{cat:'Web Design',title:'Website Design Showcase — 3 Industries',ind:'Retail · Education · Service Business',challenge:'Three different industries, three different conversion goals — each website needed to be purpose-built for its specific audience.',solution:'Three fully responsive websites: (1) Retail e-commerce with fast checkout, (2) Education site with enrollment CTA, (3) Service business with lead gen form. All mobile-first and SEO-structured.',results:[{n:'3',l:'Websites built'},{n:'3',l:'Industries covered'},{n:'100%',l:'Mobile responsive'}],svcs:['UI/UX Design','WordPress','Shopify','SEO Structure','Mobile-First']}
+};
+
+function openM(id){
+  const p=P[id];if(!p)return;
+  document.getElementById('mCat').textContent=p.cat;
+  document.getElementById('mTitle').textContent=p.title;
+  document.getElementById('mInd').textContent=p.ind;
+  document.getElementById('mChallenge').textContent=p.challenge;
+  document.getElementById('mSolution').textContent=p.solution;
+  document.getElementById('mResults').innerHTML=p.results.map(r=>`<div class="rbox"><div class="rbox-n">${r.n}</div><div class="rbox-l">${r.l}</div></div>`).join('');
+  document.getElementById('mSvcs').innerHTML=p.svcs.map(s=>`<span class="su">${s}</span>`).join('');
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeM(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+function closeMOut(e){if(e.target===document.getElementById('modal'))closeM();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
+
+// FILTER
+function flt(cat,btn){
+  document.querySelectorAll('.pf').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.proj-card,.coming-card').forEach(c=>{
+    const cats=c.dataset.cat||'all';
+    c.style.display=(cat==='all'||cats.includes(cat))?'':'none';
+  });
+}
+
+// NAV + PROGRESS
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{
+  prog.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
+});
+
+// MOBILE
+function togMob(){
+  document.getElementById('mnav').classList.toggle('open');
+  document.body.style.overflow=document.getElementById('mnav').classList.contains('open')?'hidden':'';
+}
+
+// COUNTERS
+function runCount(el){
+  if(el._counted)return;el._counted=true;
+  const t=+el.dataset.target,s=el.dataset.sfx||'';
+  let c=0;const step=t/60;
+  const tm=setInterval(()=>{c+=step;if(c>=t){c=t;clearInterval(tm);}el.textContent=Math.floor(c)+s;},1000/60);
+}
+
+// SCROLL OBSERVER
+const obs=new IntersectionObserver(e=>{
+  e.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      entry.target.querySelectorAll('[data-target]').forEach(runCount);
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+// also observe stat elements directly
+document.querySelectorAll('[data-target]').forEach(el=>{
+  const p=el.closest('.fu');
+  if(!p)obs.observe(el);
+});
+
+function submitF(){alert('Message sent! Replace this with Formspree or EmailJS for real submissions.');}
+</script>
+</body>
+</html>
